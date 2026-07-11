@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-app
+  namespace: employee-app
+spec:
+  replicas:2
+  strategy:{type:RollingUpdate}
+  selector:{matchLabels:{app:employee}}
+  template:
+    metadata:{labels:{app:employee}}
+    spec:
+      containers:
+      - name: app
+        image: YOUR_DOCKERHUB_USERNAME/employee-app:v1
+        ports:[{containerPort:80}]

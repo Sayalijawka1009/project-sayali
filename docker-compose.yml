@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: employees
+    volumes:
+      - mysql-data:/var/lib/mysql
+  app:
+    build: ./app
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: password
+    depends_on:
+      - mysql
+volumes:
+  mysql-data:
